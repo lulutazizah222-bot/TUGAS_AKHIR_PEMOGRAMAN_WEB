@@ -7,17 +7,22 @@
       <p class="menu-title">MENU UTAMA</p>
 
       <nav>
-        <RouterLink to="/" exact-active-class="active">
-          ▦ Dashboard
-        </RouterLink>
+       <RouterLink to="/" exact-active-class="active">
+       ▦ Dashboard
+         </RouterLink>
 
-        <RouterLink to="/pemasukan" active-class="active">
-          ＋ Pemasukan
-        </RouterLink>
+         <RouterLink to="/pemasukan" active-class="active">
+         ＋ Pemasukan
+         </RouterLink>
 
-        <a href="/pengeluaran">－ Pengeluaran</a>
-        <a href="/riwayat">◷ Riwayat Transaksi</a>
-      </nav>
+         <RouterLink to="/pengeluaran" active-class="active">
+          － Pengeluaran
+         </RouterLink>
+
+         <RouterLink to="/riwayat" active-class="active">
+           ◷ Riwayat Transaksi
+           </RouterLink>
+</nav>
 
       <div class="sidebar-bottom">
         <p>Kelola keuanganmu dengan mudah ♡</p>

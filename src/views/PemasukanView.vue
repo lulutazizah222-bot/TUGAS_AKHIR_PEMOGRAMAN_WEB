@@ -1,20 +1,14 @@
 
 <script setup>
 import { ref, computed } from 'vue'
+import { useTransaksiStore } from '../stores/transaksi'
+
+const transaksiStore = useTransaksiStore()
 
 const kategori = ref('')
 const jumlah = ref('')
 const keterangan = ref('')
 const tanggal = ref('')
-
-const daftarPemasukan = ref([])
-
-const totalPemasukan = computed(() => {
-  return daftarPemasukan.value.reduce(
-    (total, item) => total + item.jumlah,
-    0
-  )
-})
 
 const formatRupiah = (angka) => {
   return new Intl.NumberFormat('id-ID', {
@@ -30,13 +24,12 @@ const tambahPemasukan = () => {
     return
   }
 
-  daftarPemasukan.value.push({
-    id: Date.now(),
-    kategori: kategori.value,
-    jumlah: Number(jumlah.value.replace(/\./g, '')),
-    keterangan: keterangan.value,
-    tanggal: tanggal.value
-  })
+  transaksiStore.tambahPemasukan({
+   kategori: kategori.value,
+   jumlah: Number(jumlah.value.replace(/\./g, '')),
+   keterangan: keterangan.value,
+   tanggal: tanggal.value
+})
 
   kategori.value = ''
   jumlah.value = ''
@@ -55,7 +48,7 @@ const tambahPemasukan = () => {
 
     <section class="total-card">
       <p>Total Pemasukan</p>
-      <h2>{{ formatRupiah(totalPemasukan) }}</h2>
+      <h2>{{ formatRupiah(transaksiStore.totalPemasukan) }}</h2>
     </section>
 
     <section class="form-card">
@@ -97,12 +90,14 @@ const tambahPemasukan = () => {
     <section class="list-card">
       <h3>Daftar Pemasukan</h3>
 
-      <p v-if="daftarPemasukan.length === 0" class="empty">
-        Belum ada data pemasukan.
-      </p>
+    <p v-if="transaksiStore.daftarTransaksi.filter(item => item.jenis === 'pemasukan').length === 0" class="empty">
+       Belum ada data pemasukan.
+    </p>
+        
+      
 
       <div
-        v-for="item in daftarPemasukan"
+        v-for="item in transaksiStore.daftarTransaksi.filter(item => item.jenis === 'pemasukan')"
         :key="item.id"
         class="income-item"
       >
