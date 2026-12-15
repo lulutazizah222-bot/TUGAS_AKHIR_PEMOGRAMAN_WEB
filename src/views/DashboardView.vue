@@ -1,10 +1,12 @@
 
 <script setup>
-import { ref } from 'vue'
+import { useTransaksiStore } from '../stores/transaksi'
 
-const saldo = ref(0)
-const pemasukan = ref(0)
-const pengeluaran = ref(0)
+const transaksiStore = useTransaksiStore()
+
+function simpanSaldoAwal(event) {
+  transaksiStore.saldoAwal = Number(event.target.value.replace(/\./g, ''))
+}
 
 const formatRupiah = (angka) => {
   return new Intl.NumberFormat('id-ID', {
@@ -15,6 +17,7 @@ const formatRupiah = (angka) => {
 }
 </script>
 
+
 <template>
   <div class="dashboard">
     <header>
@@ -23,9 +26,19 @@ const formatRupiah = (angka) => {
       <p class="subtitle">Pantau kondisi keuanganmu hari ini.</p>
     </header>
 
+<section class="input-saldo">
+  <label>Masukkan Saldo Awal</label>
+  <input
+    type="text"
+    placeholder="Contoh: 1000000"
+    :value="transaksiStore.saldoAwal"
+    @input="simpanSaldoAwal"
+  />
+</section>
+
     <section class="balance-card">
       <p>Total Saldo</p>
-      <h1>{{ formatRupiah(saldo) }}</h1>
+      <h1>{{ formatRupiah(transaksiStore.saldo) }}</h1>
       <span>♡ Keuanganmu dalam satu tempat</span>
     </section>
 
@@ -33,13 +46,13 @@ const formatRupiah = (angka) => {
       <div class="card">
         <div class="card-icon income">↗</div>
         <p>Total Pemasukan</p>
-        <h3>{{ formatRupiah(pemasukan) }}</h3>
+        <h3>{{ formatRupiah(transaksiStore.totalPemasukan) }}</h3>
       </div>
 
       <div class="card">
         <div class="card-icon expense">↙</div>
         <p>Total Pengeluaran</p>
-        <h3>{{ formatRupiah(pengeluaran) }}</h3>
+        <h3>{{ formatRupiah(transaksiStore.totalPengeluaran) }}</h3>
       </div>
     </section>
 
@@ -147,4 +160,32 @@ header h2 {
     grid-template-columns: 1fr;
   }
 }
+
+.input-saldo {
+  background: white;
+  padding: 20px;
+  border-radius: 12px;
+  margin-bottom: 20px;
+}
+
+.input-saldo label {
+  display: block;
+  color: #333;
+  font-weight: bold;
+  margin-bottom: 10px;
+}
+
+.input-saldo input {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  font-size: 15px;
+  outline: none;
+}
+
+.input-saldo input:focus {
+  border-color: #e89ab5;
+}
+
 </style>
