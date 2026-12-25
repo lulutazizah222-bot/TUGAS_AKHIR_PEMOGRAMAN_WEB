@@ -9,7 +9,10 @@ const app = new Hono<{ Bindings: Bindings }>()
 
 // Mengaktifkan CORS
 app.use('/api/*', cors({
-  origin: 'http://localhost:5173',
+  origin: [
+    'http://localhost:5173',
+    'https://finly-t43.pages.dev'
+  ],
   allowMethods: ['GET', 'POST', 'OPTIONS'],
   allowHeaders: ['Content-Type'],
 }))

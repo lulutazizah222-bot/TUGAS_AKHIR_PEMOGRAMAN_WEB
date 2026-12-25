@@ -2,8 +2,8 @@
 import { defineStore } from 'pinia'
 import { ref, computed } from 'vue'
 
-const API_URL = 'http://127.0.0.1:8787/api/transaksi'
-const SALDO_URL = 'http://127.0.0.1:8787/api/saldo-awal'
+const API_URL = 'https://backend.lulutazizah222.workers.dev/api/transaksi'
+const SALDO_URL = 'https://backend.lulutazizah222.workers.dev/api/saldo-awal'
 
 export const useTransaksiStore = defineStore('transaksi', () => {
   const saldoAwal = ref(0)
