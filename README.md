@@ -1,38 +1,33 @@
-# .
+# Finly — Aplikasi Pengelola Keuangan
 
-This template should help get you started developing with Vue 3 in Vite.
+**Finly** adalah aplikasi berbasis web yang dirancang untuk membantu pengguna mengelola dan memantau keuangan pribadi dengan mudah.
 
-## Recommended IDE Setup
+## Fitur Utama
 
-[VS Code](https://code.visualstudio.com/) + [Vue (Official)](https://marketplace.visualstudio.com/items?itemName=Vue.volar) (and disable Vetur).
+1. **Dashboard** — Menampilkan saldo, total pemasukan, dan total pengeluaran.
+2. **Pemasukan** — Mencatat pemasukan berdasarkan kategori, jumlah, keterangan, dan tanggal.
+3. **Pengeluaran** — Mencatat pengeluaran berdasarkan kategori, jumlah, keterangan, dan tanggal.
+4. **Riwayat Transaksi** — Menampilkan daftar transaksi pemasukan dan pengeluaran.
 
-## Recommended Browser Setup
+## Teknologi yang Digunakan
 
-- Chromium-based browsers (Chrome, Edge, Brave, etc.):
-  - [Vue.js devtools](https://chromewebstore.google.com/detail/vuejs-devtools/nhdogjmejiglipccpnnnanhbledajbpd)
-  - [Turn on Custom Object Formatter in Chrome DevTools](http://bit.ly/object-formatters)
-- Firefox:
-  - [Vue.js devtools](https://addons.mozilla.org/en-US/firefox/addon/vue-js-devtools/)
-  - [Turn on Custom Object Formatter in Firefox DevTools](https://fxdx.dev/firefox-devtools-custom-object-formatters/)
+- Vue.js — Framework frontend.
+- Vue Router — Mengatur navigasi halaman.
+- Pinia — Mengelola state aplikasi.
+- Hono — Framework backend untuk API.
+- Cloudflare D1 — Database untuk menyimpan data.
+- Cloudflare Workers — Menjalankan backend.
+- Cloudflare Pages — Hosting frontend.
 
-## Customize configuration
+## Link Aplikasi
 
-See [Vite Configuration Reference](https://vite.dev/config/).
+- **Website:** https://finly-t43.pages.dev
+- **Backend API:** https://backend.lulutazizah222.workers.dev
 
-## Project Setup
+## Tujuan Pembuatan
 
-```sh
-pnpm install
-```
+Finly dibuat sebagai proyek Tugas Akhir mata kuliah Pemrograman Web untuk menerapkan pengembangan aplikasi web menggunakan frontend, backend, API, dan database.
 
-### Compile and Hot-Reload for Development
+## Pengembang
 
-```sh
-pnpm dev
-```
-
-### Compile and Minify for Production
-
-```sh
-pnpm build
-```
+Dikembangkan sebagai proyek individu Tugas Akhir Pemrograman Web, Program Studi Teknik Informatika.
