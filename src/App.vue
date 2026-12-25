@@ -1,3 +1,15 @@
+<script setup>
+import { onMounted } from 'vue'
+import { useTransaksiStore } from './stores/transaksi'
+
+const transaksiStore = useTransaksiStore()
+
+onMounted(async () => {
+  await transaksiStore.ambilTransaksi()
+  await transaksiStore.ambilSaldoAwal()
+})
+</script>
+
 
 <template>
   <div class="app">

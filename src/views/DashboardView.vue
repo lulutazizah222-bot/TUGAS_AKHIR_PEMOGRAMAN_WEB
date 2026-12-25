@@ -1,11 +1,21 @@
-
 <script setup>
 import { useTransaksiStore } from '../stores/transaksi'
 
 const transaksiStore = useTransaksiStore()
 
-function simpanSaldoAwal(event) {
-  transaksiStore.saldoAwal = Number(event.target.value.replace(/\./g, ''))
+async function simpanSaldoAwal(event) {
+  const jumlah = Number(
+    event.target.value.replace(/\D/g, '')
+  )
+
+  try {
+    await transaksiStore.simpanSaldoAwal(jumlah)
+
+    event.target.value = jumlah.toLocaleString('id-ID')
+    alert('Saldo awal berhasil disimpan!')
+  } catch (error) {
+    alert('Gagal menyimpan saldo awal. Silakan coba lagi!')
+  }
 }
 
 const formatRupiah = (angka) => {
@@ -16,7 +26,6 @@ const formatRupiah = (angka) => {
   }).format(angka)
 }
 </script>
-
 
 <template>
   <div class="dashboard">
@@ -31,8 +40,8 @@ const formatRupiah = (angka) => {
   <input
     type="text"
     placeholder="Contoh: 1000000"
-    :value="transaksiStore.saldoAwal"
-    @input="simpanSaldoAwal"
+    :value="transaksiStore.saldoAwal.toLocaleString('id-ID')"
+    @change="simpanSaldoAwal"
   />
 </section>
 

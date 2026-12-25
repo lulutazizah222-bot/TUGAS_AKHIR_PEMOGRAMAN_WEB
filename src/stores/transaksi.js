@@ -2,12 +2,62 @@
 import { defineStore } from 'pinia'
 import { ref, computed } from 'vue'
 
-export const useTransaksiStore = defineStore('transaksi', () => {
-  // Saldo awal
-  const saldoAwal = ref(0)
+const API_URL = 'http://127.0.0.1:8787/api/transaksi'
+const SALDO_URL = 'http://127.0.0.1:8787/api/saldo-awal'
 
-  // Daftar semua transaksi
+export const useTransaksiStore = defineStore('transaksi', () => {
+  const saldoAwal = ref(0)
   const daftarTransaksi = ref([])
+
+  // Mengambil transaksi dari database D1
+  async function ambilTransaksi() {
+    try {
+      const response = await fetch(API_URL)
+
+      if (!response.ok) {
+        throw new Error('Gagal mengambil transaksi')
+      }
+
+      daftarTransaksi.value = await response.json()
+    } catch (error) {
+      console.error('Gagal mengambil data:', error)
+    }
+  }
+
+  // Mengambil saldo awal dari database D1
+  async function ambilSaldoAwal() {
+    try {
+      const response = await fetch(SALDO_URL)
+
+      if (!response.ok) {
+        throw new Error('Gagal mengambil saldo awal')
+      }
+
+      const data = await response.json()
+      saldoAwal.value = data.saldo_awal ?? 0
+    } catch (error) {
+      console.error('Gagal mengambil saldo awal:', error)
+    }
+  }
+
+  // Menyimpan saldo awal ke database D1
+  async function simpanSaldoAwal(jumlah) {
+    const response = await fetch(SALDO_URL, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json'
+      },
+      body: JSON.stringify({
+        saldo_awal: jumlah
+      })
+    })
+
+    if (!response.ok) {
+      throw new Error('Gagal menyimpan saldo awal')
+    }
+
+    saldoAwal.value = jumlah
+  }
 
   // Menghitung total pemasukan
   const totalPemasukan = computed(() => {
@@ -28,21 +78,41 @@ export const useTransaksiStore = defineStore('transaksi', () => {
     return saldoAwal.value + totalPemasukan.value - totalPengeluaran.value
   })
 
+  // Menyimpan transaksi ke database
+  async function tambahTransaksi(data) {
+    try {
+      const response = await fetch(API_URL, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify(data)
+      })
+
+      if (!response.ok) {
+        throw new Error('Gagal menyimpan transaksi')
+      }
+
+      await ambilTransaksi()
+    } catch (error) {
+      console.error('Gagal menyimpan data:', error)
+      throw error
+    }
+  }
+
   // Menambahkan pemasukan
-  function tambahPemasukan(data) {
-    daftarTransaksi.value.push({
-      id: Date.now(),
-      jenis: 'pemasukan',
-      ...data
+  async function tambahPemasukan(data) {
+    await tambahTransaksi({
+      ...data,
+      jenis: 'pemasukan'
     })
   }
 
   // Menambahkan pengeluaran
-  function tambahPengeluaran(data) {
-    daftarTransaksi.value.push({
-      id: Date.now(),
-      jenis: 'pengeluaran',
-      ...data
+  async function tambahPengeluaran(data) {
+    await tambahTransaksi({
+      ...data,
+      jenis: 'pengeluaran'
     })
   }
 
@@ -52,6 +122,9 @@ export const useTransaksiStore = defineStore('transaksi', () => {
     totalPemasukan,
     totalPengeluaran,
     saldo,
+    ambilTransaksi,
+    ambilSaldoAwal,
+    simpanSaldoAwal,
     tambahPemasukan,
     tambahPengeluaran
   }

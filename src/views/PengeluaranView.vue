@@ -1,5 +1,6 @@
+
 <script setup>
-import { ref, computed } from 'vue'
+import { ref } from 'vue'
 import { useTransaksiStore } from '../stores/transaksi'
 
 const transaksiStore = useTransaksiStore()
@@ -17,26 +18,33 @@ const formatRupiah = (angka) => {
   }).format(angka)
 }
 
-const tambahPengeluaran = () => {
+const tambahPengeluaran = async () => {
   if (!kategori.value || !jumlah.value || !tanggal.value) {
     alert('Mohon lengkapi kategori, jumlah, dan tanggal!')
     return
   }
 
-  
-    transaksiStore.tambahPengeluaran({
-   kategori: kategori.value,
-   jumlah: Number(jumlah.value.replace(/\./g, '')),
-   keterangan: keterangan.value,
-   tanggal: tanggal.value
-})
+  try {
+    await transaksiStore.tambahPengeluaran({
+      kategori: kategori.value,
+      jumlah: Number(jumlah.value.replace(/\./g, '')),
+      keterangan: keterangan.value,
+      tanggal: tanggal.value
+    })
 
-  kategori.value = ''
-  jumlah.value = ''
-  keterangan.value = ''
-  tanggal.value = ''
+    alert('Pengeluaran berhasil disimpan!')
+
+    kategori.value = ''
+    jumlah.value = ''
+    keterangan.value = ''
+    tanggal.value = ''
+
+  } catch (error) {
+    alert('Gagal menyimpan pengeluaran. Silakan coba lagi!')
+  }
 }
 </script>
+
 
 <template>
   <div class="pengeluaran-page">

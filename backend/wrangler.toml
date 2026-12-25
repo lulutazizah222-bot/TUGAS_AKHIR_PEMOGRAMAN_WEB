@@ -1,0 +1,8 @@
+name = "backend"
+main = "src/index.ts"
+compatibility_date = "2026-12-08"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "finly-db"
+database_id = "adb7f22d-0a49-4d02-9690-cab1695a5e81"
