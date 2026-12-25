@@ -11,7 +11,8 @@ const app = new Hono<{ Bindings: Bindings }>()
 app.use('/api/*', cors({
   origin: [
     'http://localhost:5173',
-    'https://finly-t43.pages.dev'
+    'https://finly-t43.pages.dev',
+    'https://finly-github.pages.dev'
   ],
   allowMethods: ['GET', 'POST', 'OPTIONS'],
   allowHeaders: ['Content-Type'],
