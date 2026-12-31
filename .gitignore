@@ -37,3 +37,7 @@ __screenshots__/
 
 # Vite
 *.timestamp-*-*.mjs
+
+# Backup database dan file rahasia
+backend/*backup*.sql
+backend/.dev.vars

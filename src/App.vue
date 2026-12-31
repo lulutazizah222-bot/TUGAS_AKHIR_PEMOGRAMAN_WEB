@@ -1,40 +1,69 @@
+
 <script setup>
 import { onMounted } from 'vue'
+import { useRouter, useRoute } from 'vue-router'
 import { useTransaksiStore } from './stores/transaksi'
+import { useAuthStore } from './stores/auth'
+
+const router = useRouter()
+const route = useRoute()
 
 const transaksiStore = useTransaksiStore()
+const authStore = useAuthStore()
 
+// Mengambil data setelah halaman utama dibuka
 onMounted(async () => {
-  await transaksiStore.ambilTransaksi()
-  await transaksiStore.ambilSaldoAwal()
+  if (
+    authStore.token &&
+    route.name !== 'login' &&
+    route.name !== 'register'
+  ) {
+    await transaksiStore.ambilTransaksi()
+    await transaksiStore.ambilSaldoAwal()
+  }
 })
+
+// Keluar dari akun
+async function keluar() {
+  await authStore.logout()
+
+  transaksiStore.daftarTransaksi = []
+  transaksiStore.saldoAwal = 0
+
+  router.push('/login')
+}
 </script>
 
-
 <template>
-  <div class="app">
+  <!-- Halaman Login dan Register -->
+  <RouterView
+    v-if="route.name === 'login' || route.name === 'register'"
+  />
+
+  <!-- Tampilan utama Finly -->
+  <div v-else class="app">
     <aside class="sidebar">
       <h1 class="logo">finly<span>.</span></h1>
 
       <p class="menu-title">MENU UTAMA</p>
 
       <nav>
-       <RouterLink to="/" exact-active-class="active">
-       ▦ Dashboard
-         </RouterLink>
+        <RouterLink to="/" exact-active-class="active">
+          ▦ Dashboard
+        </RouterLink>
 
-         <RouterLink to="/pemasukan" active-class="active">
-         ＋ Pemasukan
-         </RouterLink>
+        <RouterLink to="/pemasukan" active-class="active">
+          ＋ Pemasukan
+        </RouterLink>
 
-         <RouterLink to="/pengeluaran" active-class="active">
+        <RouterLink to="/pengeluaran" active-class="active">
           － Pengeluaran
-         </RouterLink>
+        </RouterLink>
 
-         <RouterLink to="/riwayat" active-class="active">
-           ◷ Riwayat Transaksi
-           </RouterLink>
-</nav>
+        <RouterLink to="/riwayat" active-class="active">
+          ◷ Riwayat Transaksi
+        </RouterLink>
+      </nav>
 
       <div class="sidebar-bottom">
         <p>Kelola keuanganmu dengan mudah ♡</p>
@@ -48,7 +77,15 @@ onMounted(async () => {
           <h2>Finly</h2>
         </div>
 
-        <div class="profile">L</div>
+        <div class="header-right">
+          <span class="user-email">
+            {{ authStore.pengguna?.email }}
+          </span>
+
+          <button class="logout-button" @click="keluar">
+            Keluar
+          </button>
+        </div>
       </header>
 
       <RouterView />
@@ -135,6 +172,7 @@ nav a:hover {
   justify-content: space-between;
   align-items: center;
   margin-bottom: 30px;
+  gap: 15px;
 }
 
 .greeting {
@@ -147,15 +185,29 @@ nav a:hover {
   font-size: 25px;
 }
 
-.profile {
-  width: 42px;
-  height: 42px;
-  border-radius: 50%;
-  background: #f5c5d9;
-  display: grid;
-  place-items: center;
-  color: #a74776;
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.user-email {
+  color: #887680;
+  font-size: 13px;
+}
+
+.logout-button {
+  padding: 10px 16px;
+  border: none;
+  border-radius: 9px;
+  background: #fce6f0;
+  color: #a83d70;
   font-weight: bold;
+  cursor: pointer;
+}
+
+.logout-button:hover {
+  background: #f5c5d9;
 }
 
 @media (max-width: 700px) {
@@ -166,6 +218,17 @@ nav a:hover {
 
   .content {
     padding: 20px 12px;
+  }
+
+  .header-right {
+    flex-direction: column;
+    align-items: flex-end;
+  }
+
+  .user-email {
+    max-width: 130px;
+    overflow-wrap: anywhere;
+    text-align: right;
   }
 }
 </style>

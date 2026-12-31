@@ -1,18 +1,31 @@
 
 import { defineStore } from 'pinia'
 import { ref, computed } from 'vue'
+import { useAuthStore } from './auth'
 
 const API_URL = 'https://backend.lulutazizah222.workers.dev/api/transaksi'
 const SALDO_URL = 'https://backend.lulutazizah222.workers.dev/api/saldo-awal'
 
 export const useTransaksiStore = defineStore('transaksi', () => {
+  const authStore = useAuthStore()
+
   const saldoAwal = ref(0)
   const daftarTransaksi = ref([])
+
+  // Header untuk mengirim token login
+  function getHeaders() {
+    return {
+      'Content-Type': 'application/json',
+      Authorization: `Bearer ${authStore.token}`
+    }
+  }
 
   // Mengambil transaksi dari database D1
   async function ambilTransaksi() {
     try {
-      const response = await fetch(API_URL)
+      const response = await fetch(API_URL, {
+        headers: getHeaders()
+      })
 
       if (!response.ok) {
         throw new Error('Gagal mengambil transaksi')
@@ -27,7 +40,9 @@ export const useTransaksiStore = defineStore('transaksi', () => {
   // Mengambil saldo awal dari database D1
   async function ambilSaldoAwal() {
     try {
-      const response = await fetch(SALDO_URL)
+      const response = await fetch(SALDO_URL, {
+        headers: getHeaders()
+      })
 
       if (!response.ok) {
         throw new Error('Gagal mengambil saldo awal')
@@ -44,9 +59,7 @@ export const useTransaksiStore = defineStore('transaksi', () => {
   async function simpanSaldoAwal(jumlah) {
     const response = await fetch(SALDO_URL, {
       method: 'POST',
-      headers: {
-        'Content-Type': 'application/json'
-      },
+      headers: getHeaders(),
       body: JSON.stringify({
         saldo_awal: jumlah
       })
@@ -83,9 +96,7 @@ export const useTransaksiStore = defineStore('transaksi', () => {
     try {
       const response = await fetch(API_URL, {
         method: 'POST',
-        headers: {
-          'Content-Type': 'application/json'
-        },
+        headers: getHeaders(),
         body: JSON.stringify(data)
       })
 
